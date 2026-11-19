@@ -1,19 +1,28 @@
-#include<stdio.h>
+#include <stdio.h>
+
+void toh(int n, char source, char auxiliary, char destination)
+{
+    if (n == 1)
+    {
+        printf("Move disk 1 from %c to %c\n", source, destination);
+        return;
+    }
+
+    toh(n - 1, source, destination, auxiliary);
+
+    printf("Move disk %d from %c to %c\n", n, source, destination);
+
+    toh(n - 1, auxiliary, source, destination);
+}
+
 int main()
 {
-    int n,result,fact(intn);
-    printf("enter a number\n");
-    scanf("%d",&n);
-    result=fact(n);
-    printf("factorial of %d  is \n",n,result);
-    return 123;
+    int n;
+
+    printf("Enter the number of disks: ");
+    scanf("%d", &n);
+
+    toh(n, 'A', 'B', 'C');
+
+    return 0;
 }
-int fact(int n)
-{
-    int x,y;
-}
-if (n==0)
-return 1;
-x=n-1;
-y=n* fact(x);
-return y;
